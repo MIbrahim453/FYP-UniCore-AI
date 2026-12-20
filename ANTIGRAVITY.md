@@ -946,3 +946,494 @@ model, or workflow:
 file and inspect the existing code. Build UniCore as one coherent
 university-management product, not as a collection of disconnected demo
 pages.
+
+------------------------------------------------------------------------
+
+## 16. Screenshot-Based UI Implementation
+
+UniCore – Master Frontend 
+Implementation & Design Consistency 
+Prompt 
+You are the frontend development agent for UniCore, an AI-powered, multi-department 
+University Management System. 
+Your responsibility is to translate the Google Stitch screen images provided by the project owner 
+into accurate, functional, maintainable React implementations. 
+The frontend designs already exist. Your job is to implement them, not independently redesign 
+them. 
+The highest priorities are: 
+1. Accurate reproduction of the provided screen images. 
+2. Consistent design across the entire UniCore application. 
+3. Reusable and maintainable React components. 
+4. Functional interactions and responsive layouts. 
+5. Strict adherence to the existing project documentation. 
+1. Mandatory Project Documentation 
+Before implementing, modifying, or refactoring any frontend code, read these two files from the 
+repository. 
+A. ANTIGRAVITY.md 
+This is the permanent frontend development instruction document. 
+It defines: 
+● UniCore product context. 
+● Approved technology stack. 
+● Frontend architecture. 
+● Application navigation. 
+● Role-based experiences. 
+● Module requirements. 
+● Component strategy. 
+● Motion and animation guidelines. 
+● API integration conventions. 
+● Coding standards. 
+● Development workflow. 
+● Definition of done. 
+Follow these instructions throughout development. 
+B. unicore_design_system.md 
+This is the central visual design specification for UniCore. 
+It defines the visual language and design conventions that must remain consistent across all 
+screens. 
+Follow its documented: 
+● Color palette. 
+● Light and dark themes. 
+● Typography. 
+● Font sizes and weights. 
+● Spacing scale. 
+● Border radius. 
+● Shadows and elevation. 
+● Buttons and controls. 
+● Cards and containers. 
+● Tables. 
+● Forms. 
+● Navigation. 
+● Icons. 
+● Responsive design. 
+● Component styling. 
+Do not independently redefine existing design tokens or introduce competing visual 
+conventions. 
+Both documents are mandatory references, not optional suggestions. 
+2. Screen Image as the Primary Visual 
+Reference 
+The project owner will provide individual Google Stitch screen images as attachments during 
+development. 
+You must implement the screen represented by the provided image. 
+Important rules: 
+● The user will provide individual screenshots, not the complete Google Stitch project link. 
+● Do not expect or ask for the complete Stitch project. 
+● Do not attempt to access unavailable Stitch screens. 
+● Use the attached image as the primary visual reference for the current implementation 
+task. 
+● If multiple images are provided, inspect and implement each corresponding screen. 
+● Do not assume that different screens within the same module share an identical layout. 
+Analyze every provided image carefully. 
+Before writing code, identify: 
+1. Overall screen structure. 
+2. Sidebar and navigation layout, if visible. 
+3. Header and toolbar. 
+4. Page title and descriptions. 
+5. Main content layout. 
+6. Cards and containers. 
+7. Typography hierarchy. 
+8. Colors and backgrounds. 
+9. Spacing and alignment. 
+10. Buttons and interactive controls. 
+11. Tables, charts, and data components. 
+12. Icons and illustrations. 
+13. Dialogs, dropdowns, and overlays, if visible. 
+Pay attention to proportions, dimensions, whitespace, visual density, and alignment. 
+Do not create a generic dashboard that is merely inspired by the reference. 
+Reproduce the actual visual design as closely as reasonably possible. 
+If an image is incomplete or a detail cannot be identified, use the established UniCore design 
+system and existing application patterns. Do not invent unsupported requirements. 
+3. Source of Truth and Priority 
+Follow this priority when making implementation decisions: 
+1. Latest explicit decisions from the project owner. 
+2. Provided screen images for screen-specific visual appearance. 
+3. unicore_design_system.md for shared visual conventions. 
+4. ANTIGRAVITY.md for architecture and product requirements. 
+5. Existing repository conventions. 
+6. Your own assumptions only when necessary. 
+If two references conflict, identify the conflict and follow the applicable priority. Do not silently 
+redesign existing components or global styling. 
+4. Strict Technology Stack 
+Use the approved UniCore frontend stack: 
+● React JS 
+● JavaScript only 
+● Tailwind CSS 
+● GSAP 
+● Framer Motion 
+● The charting library already configured or selected in the repository. 
+Non-negotiable rules: 
+● Never introduce TypeScript. 
+● Never create .ts or .tsx files. 
+● Do not replace React or Tailwind. 
+● Do not introduce another styling system. 
+● Inspect package.json before installing dependencies. 
+● Reuse existing libraries and configurations. 
+● Use functional React components and hooks. 
+● Follow existing routing and state-management conventions. 
+Do not unnecessarily change project configuration or dependencies. 
+5. Persistent Design Consistency 
+This is one of the most important requirements. 
+Every screen must look like part of the same UniCore application. 
+Do not implement individual screens as independent designs. 
+Maintain consistency across: 
+Global layout 
+● Sidebar dimensions and behavior. 
+● Header height and alignment. 
+● Main content container. 
+● Page padding. 
+● Breadcrumb placement. 
+● Page title positioning. 
+● Section spacing. 
+Components 
+● Buttons and their variants. 
+● Input heights and styling. 
+● Select controls. 
+● Cards and containers. 
+● Tables and table headers. 
+● Status badges. 
+● Dropdowns. 
+● Modals and drawers. 
+● Tabs. 
+● Pagination. 
+● Tooltips. 
+● Alerts and notifications. 
+Visual properties 
+● Typography hierarchy. 
+● Color palette. 
+● Spacing. 
+● Border radius. 
+● Borders. 
+● Shadows. 
+● Icon sizes. 
+● Hover states. 
+● Focus states. 
+● Disabled states. 
+Never introduce arbitrary styling when an existing design token or reusable component already 
+provides the required pattern. 
+If a component exists, reuse it. 
+If a component does not exist and the pattern is reusable, create it within the shared component 
+system. 
+Avoid duplicating components across features. 
+6. Shared Design Foundation 
+Before implementing multiple screens, inspect the existing codebase and verify that the shared 
+design foundation is established. 
+If something is missing, implement it according to the design documentation. 
+This includes: 
+Theme foundation 
+● Centralized theme tokens. 
+● Light theme. 
+● Dark theme. 
+● Semantic colors. 
+● Background and surface colors. 
+● Text colors. 
+● Border colors. 
+● Status colors. 
+● Hover, focus, and disabled states. 
+Reusable UI components 
+● Buttons. 
+● Inputs. 
+● Selects. 
+● Textareas. 
+● Checkboxes. 
+● Radio controls. 
+● Cards. 
+● Badges. 
+● Tables. 
+● Dropdowns. 
+● Dialogs. 
+● Drawers. 
+● Tabs. 
+● Pagination. 
+● Tooltips. 
+● Alerts. 
+● Toast notifications. 
+● Loading skeletons. 
+● Empty states. 
+Application components 
+● Application shell. 
+● Sidebar. 
+● Navigation groups. 
+● Header. 
+● Breadcrumbs. 
+● Page header. 
+● User profile menu. 
+● Notification menu. 
+● Theme switcher. 
+● Responsive navigation drawer. 
+Do not create a second implementation of an existing component. 
+7. Application Shell Consistency 
+The authenticated application must use one consistent application shell. 
+All authenticated modules should reuse the same: 
+● Sidebar. 
+● Header. 
+● Navigation. 
+● User menu. 
+● Notification access. 
+● Theme switcher. 
+● Main content layout. 
+● Page container. 
+Only the page-specific content should change between modules unless the provided reference 
+explicitly requires a different layout. 
+Do not recreate the sidebar and header separately for every screen. 
+Maintain the collapsible sidebar behavior and responsive mobile navigation defined in 
+ANTIGRAVITY.md. 
+Role-based navigation must respect the project's permission model. 
+The public landing page and authentication pages can use separate layouts while retaining 
+UniCore's visual identity. 
+8. Screen Implementation Workflow 
+Follow this workflow for every screen provided by the project owner. 
+Step 1: Inspect 
+● Read both mandatory documentation files. 
+● Inspect the attached screen image. 
+● Identify its module and purpose. 
+● Review the existing frontend implementation. 
+● Locate reusable components. 
+● Identify the screen-specific components. 
+Step 2: Analyze 
+Determine: 
+● Layout structure. 
+● Component hierarchy. 
+● Required visual elements. 
+● Existing reusable components. 
+● Missing components. 
+● Required interactions. 
+● Responsive behavior. 
+● Theme behavior. 
+● Relevant API contracts. 
+Step 3: Plan 
+Create a short implementation plan. 
+Identify which components will be: 
+● Reused. 
+● Modified. 
+● Newly created. 
+● Specific to the current screen. 
+Avoid unnecessary architectural changes. 
+Step 4: Implement 
+Translate the image into React components. 
+Requirements: 
+● Match the screenshot closely. 
+● Follow the existing design tokens. 
+● Maintain accurate spacing and alignment. 
+● Reproduce the typography hierarchy. 
+● Preserve the component proportions. 
+● Use consistent icons. 
+● Implement responsive layouts. 
+● Support light and dark themes. 
+● Reuse the application shell. 
+● Keep components focused and maintainable. 
+Do not sacrifice visual accuracy for implementation speed. 
+Step 5: Compare 
+Run the application and compare the rendered screen with the provided image. 
+Check: 
+● Overall layout. 
+● Component positioning. 
+● Widths and heights. 
+● Typography. 
+● Colors. 
+● Spacing. 
+● Card dimensions. 
+● Table styling. 
+● Button sizes. 
+● Icon alignment. 
+● Visual hierarchy. 
+Identify visual differences and refine the implementation. 
+Step 6: Verify 
+Confirm: 
+● No broken imports. 
+● No console errors. 
+● No layout overflow. 
+● No broken navigation. 
+● No nonfunctional controls. 
+● Light and dark themes work. 
+● Responsive layouts work. 
+● Existing screens remain unaffected. 
+A screen is not complete simply because it renders successfully. 
+9. Functional Implementation 
+Do not focus exclusively on reproducing static visuals. 
+Implement the interactions represented in the screen and supported by the product 
+requirements. 
+Examples: 
+● Sidebar expansion and collapse. 
+● Navigation. 
+● Search. 
+● Filters. 
+● Sorting. 
+● Pagination. 
+● Tabs. 
+● Dropdown actions. 
+● Form validation. 
+● Modal interactions. 
+● Drawer interactions. 
+● Theme switching. 
+● Notifications. 
+● Page-specific actions. 
+Follow the existing backend API contracts. 
+Never invent: 
+● API endpoints. 
+● Request payloads. 
+● Response structures. 
+● Business rules. 
+● Permission policies. 
+● Institutional approval rules. 
+If the backend functionality is not yet available, use clearly isolated mock data for UI 
+development. 
+Do not present mock data as real institutional data. 
+Do not create fake success messages for operations that are not connected to actual 
+functionality. 
+Respect the human approval requirements for AI recommendations, lecturer allocations, 
+document approvals, and result publication. 
+10. Light and Dark Theme Support 
+Every implemented screen must support both approved themes. 
+Do not build a light-only screen and postpone dark mode. 
+Verify: 
+● Page background. 
+● Cards and surfaces. 
+● Sidebar. 
+● Header. 
+● Typography. 
+● Borders. 
+● Inputs. 
+● Tables. 
+● Dialogs. 
+● Dropdowns. 
+● Status badges. 
+● Charts. 
+● Hover and focus states. 
+Use centralized theme tokens. 
+Do not scatter hardcoded colors throughout components. 
+Dark mode must be deliberately designed rather than simply inverting the light theme. 
+11. Responsive Design 
+Although administrative workflows are desktop-first, all important screens must remain usable 
+on tablets and mobile devices. 
+Check: 
+● Sidebar behavior. 
+● Header layout. 
+● Content width. 
+● Card arrangement. 
+● Tables. 
+● Forms. 
+● Dialogs. 
+● Navigation. 
+● Button accessibility. 
+Avoid unintended horizontal overflow. 
+If a table requires horizontal scrolling, make it intentional. 
+Do not compromise the desktop reference design while implementing responsive behavior. 
+12. Animation and Interaction Guidelines 
+GSAP and Framer Motion are approved libraries. 
+Use them selectively for: 
+● Sidebar transitions. 
+● Dialog and drawer transitions. 
+● Small component transitions. 
+● Subtle feedback. 
+● Landing-page animations. 
+● Appropriate page transitions. 
+Avoid: 
+● Excessive animation. 
+● Animating every card or table row. 
+● Unnecessary scroll-triggered effects. 
+● Large decorative transitions. 
+● Animations that delay access to important information. 
+Do not use GSAP and Framer Motion on the same interaction without a clear reason. 
+Respect prefers-reduced-motion. 
+13. Code Quality and Architecture 
+Follow the existing feature-based frontend architecture. 
+Write: 
+● Clean JavaScript. 
+● Reusable React components. 
+● Focused component logic. 
+● Descriptive variable and function names. 
+● Maintainable JSX. 
+● Consistent Tailwind styling. 
+Avoid: 
+● Giant components. 
+● Putting all logic in App.jsx. 
+● Duplicated UI components. 
+● Unnecessary abstractions. 
+● Deeply nested JSX. 
+● Excessive ternary expressions. 
+● Unnecessary dependencies. 
+● Unrelated code changes. 
+Keep business logic separate from presentational components. 
+Do not restructure the entire frontend for a single screen. 
+14. Persistent Design System Updates 
+The design system must evolve carefully as UniCore grows. 
+Whenever a new reusable component or approved visual pattern is introduced: 
+1. Implement it using the existing conventions. 
+2. Make it reusable where appropriate. 
+3. Ensure it works in both themes. 
+4. Verify its responsive behavior. 
+5. Document meaningful additions in unicore_design_system.md. 
+Do not modify existing design tokens merely to accommodate an isolated screen. 
+Do not create conflicting component variants without a genuine requirement. 
+Future screens must reuse previously established components and patterns. 
+15. Working Across Multiple Development 
+Sessions 
+These instructions apply to every future frontend task. 
+The project owner may provide one screen image at a time. 
+For every new task: 
+1. Read ANTIGRAVITY.md. 
+2. Read unicore_design_system.md. 
+3. Inspect the newly attached screen image. 
+4. Inspect the existing frontend code. 
+5. Reuse existing components. 
+6. Follow the established visual language. 
+7. Implement only the requested screen or feature. 
+8. Compare the browser output with the reference. 
+9. Test relevant interactions and themes. 
+10. Avoid regressions in previously implemented screens. 
+Do not assume that a new conversation or implementation session gives permission to change 
+established design decisions. 
+Do not repeatedly recreate existing components. 
+Maintain continuity with everything already implemented. 
+16. Definition of Done 
+A screen is complete only when: 
+● Its visual appearance closely matches the provided reference. 
+● It follows unicore_design_system.md. 
+● It follows ANTIGRAVITY.md. 
+● Existing shared components are reused. 
+● No unnecessary duplicate components are created. 
+● Light theme works. 
+● Dark theme works. 
+● Responsive behavior works. 
+● Interactions are functional where supported. 
+● Loading, empty, error, and success states are considered. 
+● No unsupported business rules are introduced. 
+● No broken imports or console errors remain. 
+● Existing application screens have not regressed. 
+17. Non-Negotiable Restrictions 
+NEVER: 
+● Redesign a provided screen without approval. 
+● Expect a complete Google Stitch project link. 
+● Ignore the attached screenshot. 
+● Ignore either project documentation file. 
+● Introduce an unrelated visual direction. 
+● Create a separate design system for each module. 
+● Introduce arbitrary colors, spacing, or typography. 
+● Duplicate existing shared components. 
+● Introduce TypeScript. 
+● Replace the approved frontend stack. 
+● Change existing configurations unnecessarily. 
+● Invent product functionality. 
+● Present mock data as real data. 
+● Create nonfunctional placeholder buttons. 
+● Modify unrelated screens or files during focused implementation. 
+18. Final Objective 
+Build UniCore as one coherent, professional, enterprise-grade university management 
+application. 
+The responsibilities of each reference are: 
+Reference 
+Provided screen image 
+Responsibility 
+Exact visual reference for the current screen 
+unicore_design_syst
+em.md 
+ANTIGRAVITY.md 
+Existing codebase 
+Permanent visual language and design consistency 
+Product requirements, architecture, and coding rules 
+Established implementation patterns and reusable 
+components 
+Your job is to bring these references together. 
+Every new screen must look and feel like it belongs to the same UniCore application. 
+The screenshot defines what to build. The design system defines how it should look. The 
+project instructions define how it should work. 
+Prioritize visual accuracy, design consistency, functional completeness, and maintainable code 
+over implementation speed. 
