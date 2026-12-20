@@ -1,1 +1,198 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------
+   UniCore design tokens (see unicore_design_system.md)
+   Semantic roles switch between light (default) and dark themes.
+---------------------------------------------------------------- */
+:root {
+  --uc-background: #f8fafc;
+  --uc-surface: #ffffff;
+  --uc-surface-elevated: #f8fafc;
+  --uc-on-surface: #0f172a;
+  --uc-on-surface-secondary: #475569;
+  --uc-border: #e2e8f0;
+  --uc-primary: #2563eb;
+  --uc-on-primary: #ffffff;
+  --uc-primary-container: #eef0ff;
+  --uc-on-primary-container: #002a78;
+  --uc-secondary: #142b4a;
+  --uc-on-secondary: #ffffff;
+  --uc-ai: #7c3aed;
+  --uc-ai-container: #f7edff;
+  --uc-on-ai-container: #3f008e;
+  --uc-success: #16a34a;
+  --uc-warning: #d97706;
+  --uc-danger: #dc2626;
+  --uc-success-container: #dcfce7;
+  --uc-on-success-container: #003914;
+  --uc-warning-container: #ffede3;
+  --uc-on-warning-container: #4d2600;
+  --uc-danger-container: #ffedea;
+  --uc-on-danger-container: #690005;
+  --uc-shadow-hairline: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --uc-shadow-pop: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+  --uc-scrollbar-track: #f1f5f9;
+  --uc-scrollbar-thumb: #cbd5e1;
+  --uc-scrollbar-thumb-hover: #94a3b8;
+}
+
+.dark {
+  --uc-background: #0b1220;
+  --uc-surface: #111c2e;
+  --uc-surface-elevated: #1e293b;
+  --uc-on-surface: #f1f5f9;
+  --uc-on-surface-secondary: #b8c7dc;
+  --uc-border: #334155;
+  --uc-primary: #60a5fa;
+  --uc-on-primary: #00174b;
+  --uc-primary-container: #002a78;
+  --uc-on-primary-container: #dbe1ff;
+  --uc-secondary: #1d3557;
+  --uc-on-secondary: #f1f5f9;
+  --uc-ai: #a78bfa;
+  --uc-ai-container: #25005a;
+  --uc-on-ai-container: #eaddff;
+  --uc-success: #4ade80;
+  --uc-warning: #fbbf24;
+  --uc-danger: #f87171;
+  --uc-success-container: #003914;
+  --uc-on-success-container: #7ffc97;
+  --uc-warning-container: #4d2600;
+  --uc-on-warning-container: #ffdcc3;
+  --uc-danger-container: #690005;
+  --uc-on-danger-container: #ffdad6;
+  --uc-shadow-hairline: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --uc-shadow-pop: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+  --uc-scrollbar-track: #0b1220;
+  --uc-scrollbar-thumb: #334155;
+  --uc-scrollbar-thumb-hover: #475569;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-navy: #142b4a;
+  --color-navy-2: #1d3557;
+  --color-brand: #2563eb;
+  --color-brand-light: #60a5fa;
+
+  --radius-sm: 6px;
+  --radius-btn: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@theme inline {
+  --color-canvas: var(--uc-background);
+  --color-surface: var(--uc-surface);
+  --color-surface-elevated: var(--uc-surface-elevated);
+  --color-ink: var(--uc-on-surface);
+  --color-ink-muted: var(--uc-on-surface-secondary);
+  --color-line: var(--uc-border);
+  --color-primary: var(--uc-primary);
+  --color-on-primary: var(--uc-on-primary);
+  --color-primary-container: var(--uc-primary-container);
+  --color-on-primary-container: var(--uc-on-primary-container);
+  --color-secondary: var(--uc-secondary);
+  --color-on-secondary: var(--uc-on-secondary);
+  --color-ai: var(--uc-ai);
+  --color-ai-container: var(--uc-ai-container);
+  --color-on-ai-container: var(--uc-on-ai-container);
+  --color-success: var(--uc-success);
+  --color-warning: var(--uc-warning);
+  --color-danger: var(--uc-danger);
+  --color-success-container: var(--uc-success-container);
+  --color-on-success-container: var(--uc-on-success-container);
+  --color-warning-container: var(--uc-warning-container);
+  --color-on-warning-container: var(--uc-on-warning-container);
+  --color-danger-container: var(--uc-danger-container);
+  --color-on-danger-container: var(--uc-on-danger-container);
+
+  --shadow-hairline: var(--uc-shadow-hairline);
+  --shadow-pop: var(--uc-shadow-pop);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--uc-scrollbar-thumb) var(--uc-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--uc-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--uc-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--uc-scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--uc-scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--uc-primary);
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--uc-primary) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--uc-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes uc-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.uc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: uc-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.uc-marquee:hover .uc-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-marquee-track {
+    animation: none;
+  }
+}
