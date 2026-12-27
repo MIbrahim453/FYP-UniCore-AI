@@ -1,3 +1,5 @@
+import LogoMark from '../../../components/Common/LogoMark';
+
 /**
  * Navy brand panel shown beside authentication forms on large screens.
  * Content is supplied by each auth page so the layout stays consistent.
@@ -9,11 +11,7 @@ export default function AuthBrandPanel({ badge, eyebrow, title, description, chi
       <div className="flex items-center justify-between gap-4">
         <div className="inline-flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-btn border border-white/15 bg-white/5 text-brand-light">
-            <svg viewBox="0 0 24 24" fill="none" className="size-5" aria-hidden="true">
-              <path d="M12 3 3 7.5 12 12l9-4.5L12 3Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-              <path d="M6 9.5v5L12 18l6-3.5v-5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-              <path d="M21 7.5V13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
+            <LogoMark />
           </span>
           <span className="text-base font-bold tracking-tight text-white">UniCore</span>
         </div>
