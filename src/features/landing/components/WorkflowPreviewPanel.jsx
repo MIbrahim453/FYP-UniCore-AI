@@ -71,15 +71,15 @@ function Step01Preview() {
         </div>
         <ul className="divide-y divide-line bg-surface">
           {SAMPLE_COURSES.map((course) => (
-            <li key={course.code} className="flex items-center justify-between gap-3 px-4 py-3">
-              <div>
+            <li key={course.code} className="flex items-start justify-between gap-3 px-4 py-3 sm:items-center">
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-ink">
                   <span className="mr-2 font-medium text-primary tabular">{course.code}</span>
                   {course.title}
                 </p>
                 <p className="text-xs text-ink-muted tabular">{course.sections}</p>
               </div>
-              <span className="rounded-sm bg-primary-container px-2 py-0.5 text-xs font-semibold text-on-primary-container tabular">
+              <span className="shrink-0 rounded-sm bg-primary-container px-2 py-0.5 text-xs font-semibold text-on-primary-container tabular">
                 {course.credits}
               </span>
             </li>
@@ -251,12 +251,12 @@ function Step04Preview() {
 function Step05Preview() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-success-container px-4 py-3">
+      <div className="flex flex-col gap-2 rounded-lg border border-line bg-success-container px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <div className="flex items-center gap-2 text-xs font-semibold text-on-success-container">
           <CircleCheck className="size-4" aria-hidden="true" />
           Validation passed — no schedule or capacity conflicts detected
         </div>
-        <span className="rounded-sm bg-surface px-2 py-0.5 text-[11px] font-semibold text-on-success-container">
+        <span className="self-start rounded-sm bg-surface px-2 py-0.5 text-[11px] font-semibold text-on-success-container sm:self-auto">
           Confirmed
         </span>
       </div>
@@ -306,7 +306,7 @@ export default function WorkflowPreviewPanel({ step, stepIndex, totalSteps, onSe
       className="overflow-hidden rounded-xl border border-line bg-surface shadow-hairline"
     >
       {/* Panel header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-elevated px-5 py-3.5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-elevated px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-2.5">
           <span
             className={`grid size-8 place-items-center rounded-btn ${
@@ -329,12 +329,12 @@ export default function WorkflowPreviewPanel({ step, stepIndex, totalSteps, onSe
       </div>
 
       {/* Stage body */}
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         <PreviewBody />
       </div>
 
       {/* Footer step navigation */}
-      <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-elevated px-5 py-3 sm:px-6">
+      <div className="flex items-center justify-between gap-2 border-t border-line bg-surface-elevated px-4 py-3 sm:gap-3 sm:px-6">
         <button
           type="button"
           onClick={() => onSelectStep(Math.max(0, stepIndex - 1))}
@@ -342,7 +342,7 @@ export default function WorkflowPreviewPanel({ step, stepIndex, totalSteps, onSe
           className="inline-flex items-center gap-1.5 rounded-btn border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors duration-150 hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-45"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
-          Previous step
+          Previous<span className="hidden sm:inline">&nbsp;step</span>
         </button>
 
         <span className="text-xs font-medium text-ink-muted tabular">
@@ -355,7 +355,7 @@ export default function WorkflowPreviewPanel({ step, stepIndex, totalSteps, onSe
           disabled={stepIndex === totalSteps - 1}
           className="inline-flex items-center gap-1.5 rounded-btn bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Next step
+          Next<span className="hidden sm:inline">&nbsp;step</span>
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </button>
       </div>

@@ -3,7 +3,7 @@ import { FEATURE_CARDS } from '../../../constants/landingContent';
 
 export default function FeaturesSection() {
   return (
-    <section aria-labelledby="features-title" className="py-20 lg:py-28">
+    <section aria-labelledby="features-title" className="py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Core capabilities</p>
@@ -19,7 +19,7 @@ export default function FeaturesSection() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURE_CARDS.map(({ icon: Icon, title, text, ai }, index) => (
             <li key={title}>
               <Reveal delay={(index % 4) * 0.06} className="h-full">

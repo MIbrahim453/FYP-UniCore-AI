@@ -28,10 +28,10 @@ export default function ContactSection() {
   };
 
   return (
-    <section aria-labelledby="contact-title" className="py-20 lg:py-28">
+    <section aria-labelledby="contact-title" className="py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="overflow-hidden rounded-2xl border border-line bg-surface/95 p-6 shadow-pop backdrop-blur-sm sm:p-10">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface/95 p-5 shadow-pop backdrop-blur-sm sm:p-10">
             <div className="mx-auto max-w-xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Contact</p>
               <h2

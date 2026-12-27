@@ -6,8 +6,8 @@ export default function PublicFooter() {
 
   return (
     <footer className="relative z-10 border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-        <div className="max-w-sm">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+        <div className="col-span-2 max-w-sm md:col-span-1">
           <Logo />
           <p className="mt-4 text-sm leading-6 text-ink-muted">
             An AI-powered, multi-department university management system that brings academic and administrative operations

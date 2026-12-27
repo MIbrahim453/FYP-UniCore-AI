@@ -2,18 +2,17 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Info, Moon, Sun } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Info } from 'lucide-react';
 import Logo from '../../../components/Common/Logo';
 import FormField from '../../../components/Forms/FormField';
-import useTheme from '../../../hooks/useTheme';
 import AuthBrandPanel from '../components/AuthBrandPanel';
+import AuthThemeButton from '../components/AuthThemeButton';
+import InstitutionalPulseCard from '../components/InstitutionalPulseCard';
 import { signInSchema } from '../schemas/signInSchema';
 
 export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState('');
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === 'dark';
 
   const {
     register,
@@ -31,20 +30,19 @@ export default function SignInPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <AuthBrandPanel />
+      <AuthBrandPanel
+        badge="Enterprise SSO Ready"
+        eyebrow="Unified University Workspace"
+        title="One platform connecting leadership, faculty, students, and alumni."
+        description="Sign in with your institutional credentials. Your assigned university role automatically configures your workspace, permissions, and academic tools."
+      >
+        <InstitutionalPulseCard />
+      </AuthBrandPanel>
 
       <main className="flex flex-col bg-surface px-6 py-6 sm:px-10">
         {/* Top-right Theme Toggle */}
         <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex items-center gap-2 rounded-btn border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-muted transition-colors duration-100 ease-out hover:text-ink"
-          >
-            {isDark ? <Sun className="size-3.5" aria-hidden="true" /> : <Moon className="size-3.5" aria-hidden="true" />}
-            {isDark ? 'Light Mode' : 'Dark Mode'}
-          </button>
+          <AuthThemeButton />
         </div>
 
         {/* Centered Sign-In Form */}
@@ -94,13 +92,9 @@ export default function SignInPage() {
                 Remember me
               </label>
 
-              <button
-                type="button"
-                onClick={() => setNotice('Password reset is managed by your university IT administrator.')}
-                className="text-xs font-medium text-primary hover:underline"
-              >
+              <Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">
                 Forgot password?
-              </button>
+              </Link>
             </div>
 
             {notice && (

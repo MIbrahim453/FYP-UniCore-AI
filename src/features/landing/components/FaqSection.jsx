@@ -18,7 +18,7 @@ function FaqItem({ question, answer, isOpen, onToggle }) {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-semibold text-ink transition-colors duration-100 ease-out hover:text-primary sm:px-6"
+          className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-[15px] font-semibold text-ink transition-colors duration-100 ease-out hover:text-primary sm:px-6"
         >
           {question}
           <ChevronDown
@@ -39,7 +39,7 @@ function FaqItem({ question, answer, isOpen, onToggle }) {
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
             className="overflow-hidden"
           >
-            <p className="border-t border-line px-5 pb-5 pt-4 text-sm leading-6 text-ink-muted sm:px-6">{answer}</p>
+            <p className="border-t border-line px-4 pb-5 pt-4 text-sm leading-6 text-ink-muted sm:px-6">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -51,7 +51,7 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section aria-labelledby="faq-title" className="pb-24 pt-20 lg:pb-32 lg:pt-28">
+    <section aria-labelledby="faq-title" className="pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-32 lg:pt-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">FAQ</p>

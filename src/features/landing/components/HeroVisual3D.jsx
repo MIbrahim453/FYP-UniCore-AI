@@ -44,7 +44,7 @@ export default function HeroVisual3D() {
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative mx-auto h-[430px] w-full max-w-[580px] select-none sm:h-[480px]"
+      className="relative mx-auto h-[360px] w-full max-w-[580px] select-none min-[420px]:h-[430px] sm:h-[480px]"
       style={{ perspective: 1150 }}
       role="img"
       aria-label="Interactive 3D isometric illustration of UniCore: a central university building connected to faculty and department towers beneath an advisory AI core, surrounded by academic workflow cards."
@@ -224,7 +224,7 @@ export default function HeroVisual3D() {
         {/* Top-Left Floating Card — AI Lecturer Allocation (Advisory) */}
         <motion.div
           style={reducedMotion ? undefined : { x: floatShiftX, y: floatShiftY, transform: 'translateZ(62px)' }}
-          className="absolute left-0 top-[4%] z-20 w-[236px] rounded-xl border border-line bg-surface/95 p-3.5 shadow-pop backdrop-blur-sm sm:w-[258px]"
+          className="absolute left-0 top-[2%] z-20 w-[220px] rounded-xl border border-line bg-surface/95 p-3 shadow-pop backdrop-blur-sm min-[420px]:top-[4%] min-[420px]:w-[236px] min-[420px]:p-3.5 sm:w-[258px]"
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-btn bg-ai-container text-on-ai-container">
@@ -267,7 +267,7 @@ export default function HeroVisual3D() {
         <motion.div
           animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
           transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-          className="absolute bottom-[5%] left-[2%] z-20 rounded-xl border border-line bg-surface/95 px-3.5 py-2.5 shadow-pop backdrop-blur-sm"
+          className="absolute bottom-[2%] left-0 z-20 rounded-xl border border-line bg-surface/95 px-3 py-2 shadow-pop backdrop-blur-sm min-[420px]:bottom-[5%] min-[420px]:left-[2%] min-[420px]:px-3.5 min-[420px]:py-2.5"
           style={{ transform: 'translateZ(48px)' }}
         >
           <div className="flex items-center gap-2.5">

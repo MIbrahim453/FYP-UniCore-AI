@@ -1,15 +1,28 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CircleCheck } from 'lucide-react';
 import Reveal from '../../../components/Common/Reveal';
 import WorkflowPreviewPanel from './WorkflowPreviewPanel';
+import usePrefersReducedMotion from '../../../hooks/usePrefersReducedMotion';
 import { ALLOCATION_STEPS, VALUE_STRIP } from '../../../constants/landingContent';
+
+const STACKED_LAYOUT_QUERY = '(max-width: 1023px)';
 
 export default function SolutionSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStep = ALLOCATION_STEPS[activeIndex] ?? ALLOCATION_STEPS[0];
+  const previewRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  // In the stacked (mobile/tablet) layout the preview sits below the stepper,
+  // so bring it into view after a step is tapped.
+  const handleStepClick = (index) => {
+    setActiveIndex(index);
+    if (!previewRef.current || !window.matchMedia(STACKED_LAYOUT_QUERY).matches) return;
+    previewRef.current.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  };
 
   return (
-    <section aria-labelledby="solution-title" className="py-20 lg:py-24">
+    <section aria-labelledby="solution-title" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Institutional Section Header */}
         <Reveal className="max-w-3xl">
@@ -29,7 +42,7 @@ export default function SolutionSection() {
         </Reveal>
 
         {/* Split-View Interactive Stepper (Desktop 12-col) / Stacked Stepper (Mobile) */}
-        <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid items-start gap-8 sm:mt-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (5 cols): Left-aligned 5-step vertical stepper with 2px spine */}
           <div className="lg:col-span-5">
             <ol role="tablist" aria-label="Lecturer allocation workflow stages" className="relative space-y-3">
@@ -86,7 +99,7 @@ export default function SolutionSection() {
                       role="tab"
                       aria-selected={isActive}
                       aria-controls={`allocation-panel-${item.step}`}
-                      onClick={() => setActiveIndex(index)}
+                      onClick={() => handleStepClick(index)}
                       onMouseEnter={() => setActiveIndex(index)}
                       className={`w-full rounded-xl border p-4 text-left transition-colors duration-150 ease-out ${cardBorder}`}
                     >
@@ -106,7 +119,7 @@ export default function SolutionSection() {
           </div>
 
           {/* Right Column (7 cols): Sticky Interactive Workflow Preview Panel */}
-          <div className="lg:sticky lg:top-24 lg:col-span-7">
+          <div ref={previewRef} className="scroll-mt-[84px] lg:sticky lg:top-24 lg:col-span-7">
             <WorkflowPreviewPanel
               step={activeStep}
               stepIndex={activeIndex}
@@ -117,7 +130,7 @@ export default function SolutionSection() {
         </div>
 
         {/* 4-Column Institutional Value Strip (opaque flat cards) */}
-        <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {VALUE_STRIP.map(({ icon: Icon, label, title, text }) => (
             <li key={label}>
               <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-5 shadow-hairline">

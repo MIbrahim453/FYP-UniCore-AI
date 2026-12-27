@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LogIn, Menu, X } from 'lucide-react';
@@ -14,6 +14,23 @@ export default function PublicNavbar() {
   const activeId = useActiveSection(SECTION_IDS);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const handleBreakpoint = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    desktopQuery.addEventListener('change', handleBreakpoint);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      desktopQuery.removeEventListener('change', handleBreakpoint);
+    };
+  }, [menuOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-surface/90 backdrop-blur-md">
@@ -71,7 +88,7 @@ export default function PublicNavbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-            className="overflow-hidden border-t border-line bg-surface lg:hidden"
+            className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-line bg-surface lg:hidden"
           >
             <ul className="space-y-1 px-4 py-3">
               {LANDING_SECTIONS.map((section) => (

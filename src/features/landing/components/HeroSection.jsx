@@ -22,7 +22,7 @@ export default function HeroSection() {
 
   return (
     <section id="home" ref={scopeRef} aria-labelledby="hero-title" className="scroll-mt-[68px]">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.02fr_1fr] lg:px-8 lg:pb-24 lg:pt-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-10 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-[1.02fr_1fr] lg:px-8 lg:pb-24 lg:pt-16">
         <div>
           <p
             data-hero="text"
@@ -35,7 +35,7 @@ export default function HeroSection() {
           <h1
             id="hero-title"
             data-hero="text"
-            className="mt-6 text-[40px] font-bold leading-[1.06] tracking-[-1px] text-ink sm:text-5xl lg:text-[60px]"
+            className="mt-6 text-[34px] font-bold leading-[1.08] tracking-[-0.75px] text-ink min-[400px]:text-[40px] sm:text-5xl sm:leading-[1.06] sm:tracking-[-1px] lg:text-[60px]"
           >
             Every faculty.
             <br />
@@ -49,27 +49,27 @@ export default function HeroSection() {
             role-aware governance, AI-assisted lecturer allocation, and traceable human approvals.
           </p>
 
-          <div data-hero="text" className="mt-8 flex flex-wrap items-center gap-3">
+          <div data-hero="text" className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#features"
-              className="inline-flex items-center gap-2 rounded-btn bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity duration-100 ease-out hover:opacity-90"
+              className="inline-flex items-center justify-center gap-2 rounded-btn bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-opacity duration-100 ease-out hover:opacity-90"
             >
               Explore features
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
             <a
               href="#solution"
-              className="inline-flex items-center gap-2 rounded-btn border border-line bg-surface/90 px-5 py-3 text-sm font-semibold text-ink transition-colors duration-100 ease-out hover:bg-surface-elevated"
+              className="inline-flex items-center justify-center gap-2 rounded-btn border border-line bg-surface/90 px-5 py-3 text-sm font-semibold text-ink transition-colors duration-100 ease-out hover:bg-surface-elevated"
             >
               <CirclePlay className="size-4 text-primary" aria-hidden="true" />
               See how allocation works
             </a>
           </div>
 
-          <ul data-hero="text" className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-line/80 pt-5">
+          <ul data-hero="text" className="mt-9 flex flex-col gap-3 border-t border-line/80 pt-5 sm:flex-row sm:flex-wrap sm:gap-x-6">
             {HERO_HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-center gap-2 text-[13px] text-ink-muted">
-                <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <li key={title} className="flex items-start gap-2 text-[13px] text-ink-muted sm:items-center">
+                <Icon className="mt-0.5 size-4 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
                 <span>
                   <strong className="font-semibold text-ink">{title}</strong> — {text}
                 </span>

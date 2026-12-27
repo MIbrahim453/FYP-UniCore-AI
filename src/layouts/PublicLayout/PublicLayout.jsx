@@ -5,7 +5,7 @@ import PublicFooter from '../../components/Layout/PublicFooter';
 
 export default function PublicLayout() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
       <Background3D />
       <a
         href="#main-content"

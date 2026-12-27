@@ -32,7 +32,7 @@ function HierarchyTierGraphic({ activeRole, onSelectRole }) {
 
   return (
     <div
-      className="rounded-xl border border-navy-2 bg-navy p-5 text-white sm:p-6"
+      className="rounded-xl border border-navy-2 bg-navy p-4 text-white sm:p-6"
       aria-label={`Institutional hierarchy diagram highlighting ${activeRole.tierLabel}`}
     >
       <div className="mb-4 flex items-center justify-between gap-2 border-b border-slate-700/70 pb-3">
@@ -150,7 +150,7 @@ export default function AboutSection() {
   const ActiveIcon = activeRole.icon;
 
   return (
-    <section aria-labelledby="about-title" className="py-20 lg:py-24">
+    <section aria-labelledby="about-title" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* 1. Institutional Section Header */}
         <Reveal className="max-w-3xl">
@@ -206,7 +206,7 @@ export default function AboutSection() {
         <Reveal delay={0.08} className="mt-12">
           <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-hairline">
             {/* Explorer Header Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-elevated px-5 py-3.5 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface-elevated px-4 py-3.5 sm:px-6">
               <div className="flex items-center gap-2.5">
                 <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
                 <h3 className="text-sm font-semibold text-ink">Organisational scope explorer</h3>
@@ -239,14 +239,14 @@ export default function AboutSection() {
 
             <div className="grid lg:grid-cols-12">
               {/* Left Column (7 cols): Synchronized Hierarchy Graphic + Active Role Detail Card */}
-              <div className="border-b border-line p-5 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
+              <div className="border-b border-line p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
                 <HierarchyTierGraphic activeRole={activeRole} onSelectRole={setSelectedId} />
 
                 <div
                   id={`role-panel-${activeRole.id}`}
                   role="tabpanel"
                   aria-labelledby={`role-tab-${activeRole.id}`}
-                  className="mt-5 rounded-xl border border-line bg-surface-elevated p-5 sm:p-6"
+                  className="mt-5 rounded-xl border border-line bg-surface-elevated p-4 sm:p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -277,7 +277,7 @@ export default function AboutSection() {
               </div>
 
               {/* Right Column (5 cols): Role Selector */}
-              <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
+              <div className="flex flex-col justify-between p-4 sm:p-6 lg:col-span-5">
                 <div>
                   <p className="text-xs font-semibold text-ink-muted">Select institutional role</p>
                   <p className="mt-1 text-[13px] leading-5 text-ink-muted">
