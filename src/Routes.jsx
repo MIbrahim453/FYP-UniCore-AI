@@ -16,7 +16,48 @@ import FacultyManagementPage from './features/faculties/pages/FacultyManagementP
 import FacultyDetailPage from './features/faculties/pages/FacultyDetailPage';
 import CreateEditFacultyPage from './features/faculties/pages/CreateEditFacultyPage';
 import DepartmentFacultyPage from './features/faculties/pages/DepartmentFacultyPage';
+import FacultyMemberDetailPage from './features/faculties/pages/FacultyMemberDetailPage';
 import CreateEditFacultyMemberPage from './features/faculties/pages/CreateEditFacultyMemberPage';
+import DepartmentStudentsPage from './features/students/pages/DepartmentStudentsPage';
+import StudentDetailPage from './features/students/pages/StudentDetailPage';
+import CreateEditStudentPage from './features/students/pages/CreateEditStudentPage';
+import AcademicProgramsPage from './features/academic-programs/pages/AcademicProgramsPage';
+import ProgramDetailPage from './features/academic-programs/pages/ProgramDetailPage';
+import CreateEditProgramPage from './features/academic-programs/pages/CreateEditProgramPage';
+import CourseCataloguePage from './features/courses/pages/CourseCataloguePage';
+import CourseDetailPage from './features/courses/pages/CourseDetailPage';
+import AiCourseAllocationPage from './features/lecturer-allocation/pages/AiCourseAllocationPage';
+import LecturerComparisonPage from './features/lecturer-allocation/pages/LecturerComparisonPage';
+import AttendanceOverviewPage from './features/attendance/pages/AttendanceOverviewPage';
+import CourseAttendanceRosterPage from './features/attendance/pages/CourseAttendanceRosterPage';
+import AttendanceSubmissionPage from './features/attendance/pages/AttendanceSubmissionPage';
+import AttendanceReportsPage from './features/attendance/pages/AttendanceReportsPage';
+import ExaminationDashboardPage from './features/examinations/pages/ExaminationDashboardPage';
+import ExaminationSchedulePage from './features/examinations/pages/ExaminationSchedulePage';
+import CreateEditExaminationPage from './features/examinations/pages/CreateEditExaminationPage';
+import ExaminationDetailPage from './features/examinations/pages/ExaminationDetailPage';
+import ExaminationReportsPage from './features/examinations/pages/ExaminationReportsPage';
+import TimetableOverviewPage from './features/timetable/pages/TimetableOverviewPage';
+import TimetableBuilderPage from './features/timetable/pages/TimetableBuilderPage';
+import TimetableAvailabilityPage from './features/timetable/pages/TimetableAvailabilityPage';
+import TimetableConflictsPage from './features/timetable/pages/TimetableConflictsPage';
+import TimetableConflictResolutionPage from './features/timetable/pages/TimetableConflictResolutionPage';
+import TimetablePublishPage from './features/timetable/pages/TimetablePublishPage';
+import MarksEntryPage from './features/results/pages/MarksEntryPage';
+import ResultSummaryPage from './features/results/pages/ResultSummaryPage';
+import ResultSubmissionPage from './features/results/pages/ResultSubmissionPage';
+import ResultReviewPage from './features/results/pages/ResultReviewPage';
+import StudentResultsPage from './features/results/pages/StudentResultsPage';
+import DmcDirectoryPage from './features/dmc/pages/DmcDirectoryPage';
+import DmcPreviewPage from './features/dmc/pages/DmcPreviewPage';
+import DmcApprovalWorkflowPage from './features/dmc/pages/DmcApprovalWorkflowPage';
+import DmcApprovalActionsPage from './features/dmc/pages/DmcApprovalActionsPage';
+import FinalDmcPage from './features/dmc/pages/FinalDmcPage';
+import DocumentDashboardPage from './features/documents/pages/DocumentDashboardPage';
+import DocumentDirectoryPage from './features/documents/pages/DocumentDirectoryPage';
+import DocumentDetailPage from './features/documents/pages/DocumentDetailPage';
+import DocumentApprovalInboxPage from './features/documents/pages/DocumentApprovalInboxPage';
+import DocumentApprovalTimelinePage from './features/documents/pages/DocumentApprovalTimelinePage';
 import DepartmentManagementPage from './features/departments/pages/DepartmentManagementPage';
 import DepartmentDetailPage from './features/departments/pages/DepartmentDetailPage';
 import DepartmentLeadershipPage from './features/departments/pages/DepartmentLeadershipPage';
@@ -88,7 +129,50 @@ export default function AppRoutes() {
         <Route path="dashboard" element={<ChairpersonDashboardPage />} />
         <Route path="faculty" element={<DepartmentFacultyPage />} />
         <Route path="faculty/new" element={<CreateEditFacultyMemberPage />} />
+        <Route path="faculty/:memberId" element={<FacultyMemberDetailPage />} />
         <Route path="faculty/:memberId/edit" element={<CreateEditFacultyMemberPage />} />
+        <Route path="students" element={<DepartmentStudentsPage />} />
+        <Route path="students/new" element={<CreateEditStudentPage />} />
+        <Route path="students/:studentId" element={<StudentDetailPage />} />
+        <Route path="students/:studentId/edit" element={<CreateEditStudentPage />} />
+        <Route path="programs" element={<AcademicProgramsPage />} />
+        <Route path="programs/new" element={<CreateEditProgramPage />} />
+        <Route path="programs/:programId" element={<ProgramDetailPage />} />
+        <Route path="programs/:programId/edit" element={<CreateEditProgramPage />} />
+        <Route path="courses" element={<CourseCataloguePage />} />
+        <Route path="courses/:courseId" element={<CourseDetailPage />} />
+        <Route path="allocation" element={<AiCourseAllocationPage />} />
+        <Route path="allocation/compare/:courseId" element={<LecturerComparisonPage />} />
+        <Route path="timetable" element={<TimetableOverviewPage />} />
+        <Route path="timetable/builder" element={<TimetableBuilderPage />} />
+        <Route path="timetable/availability" element={<TimetableAvailabilityPage />} />
+        <Route path="timetable/conflicts" element={<TimetableConflictsPage />} />
+        <Route path="timetable/resolution" element={<TimetableConflictResolutionPage />} />
+        <Route path="timetable/publish" element={<TimetablePublishPage />} />
+        <Route path="attendance" element={<AttendanceOverviewPage />} />
+        <Route path="attendance/course" element={<CourseAttendanceRosterPage />} />
+        <Route path="attendance/submission" element={<AttendanceSubmissionPage />} />
+        <Route path="attendance/reports" element={<AttendanceReportsPage />} />
+        <Route path="examinations" element={<ExaminationDashboardPage />} />
+        <Route path="examinations/schedule" element={<ExaminationSchedulePage />} />
+        <Route path="examinations/create" element={<CreateEditExaminationPage />} />
+        <Route path="examinations/details" element={<ExaminationDetailPage />} />
+        <Route path="examinations/reports" element={<ExaminationReportsPage />} />
+        <Route path="results" element={<MarksEntryPage />} />
+        <Route path="results/summary" element={<ResultSummaryPage />} />
+        <Route path="results/submission" element={<ResultSubmissionPage />} />
+        <Route path="results/review" element={<ResultReviewPage />} />
+        <Route path="results/student" element={<StudentResultsPage />} />
+        <Route path="dmc" element={<DmcDirectoryPage />} />
+        <Route path="dmc/preview" element={<DmcPreviewPage />} />
+        <Route path="dmc/workflow" element={<DmcApprovalWorkflowPage />} />
+        <Route path="dmc/actions" element={<DmcApprovalActionsPage />} />
+        <Route path="dmc/final" element={<FinalDmcPage />} />
+        <Route path="documents" element={<DocumentDashboardPage />} />
+        <Route path="documents/directory" element={<DocumentDirectoryPage />} />
+        <Route path="documents/details" element={<DocumentDetailPage />} />
+        <Route path="documents/inbox" element={<DocumentApprovalInboxPage />} />
+        <Route path="documents/timeline" element={<DocumentApprovalTimelinePage />} />
         <Route path="*" element={<ModuleUnavailablePage />} />
       </Route>
       <Route element={<PublicLayout />}>

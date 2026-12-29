@@ -38,8 +38,28 @@ export const MOCK_DEPARTMENT_FACULTY = [
     assignmentStatus: 'Active',
     shift: 'Morning',
     shiftOption: 'Morning (08:00 AM – 01:00 PM)',
+    shiftSummary: 'Morning (08:00 – 13:00)',
     availableDays: ['Mon', 'Tue', 'Wed', 'Thu'],
     status: 'Optimal',
+    assignedCourses: [
+      { id: 'ac-1', name: 'CS-301 · Operating Systems (Sec A)', schedule: 'Mon/Wed 09:30 AM', credits: 4, students: 84 },
+      { id: 'ac-2', name: 'CS-301 · Operating Systems (Sec B)', schedule: 'Tue/Thu 09:30 AM', credits: 4, students: 80 },
+      { id: 'ac-3', name: 'CS-440 · Compiler Construction', schedule: 'Tue/Thu 11:30 AM', credits: 4, students: 56 },
+    ],
+    activities: [
+      {
+        id: 'fma-1',
+        tone: 'success',
+        text: 'Submitted final grades for CS-301 (164 students).',
+        time: 'Today, 10:05 AM',
+      },
+      {
+        id: 'fma-2',
+        tone: 'primary',
+        text: 'Updated Spring 2027 shift preference to Morning.',
+        time: 'Dec 04, 2026',
+      },
+    ],
   },
   {
     id: 'fm-2',

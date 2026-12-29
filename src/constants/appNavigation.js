@@ -19,7 +19,11 @@ import {
   Users,
 } from 'lucide-react';
 import { MOCK_FACULTIES } from '../features/faculties/data/faculties.mock';
+import { MOCK_DEPARTMENT_FACULTY } from '../features/faculties/data/departmentFaculty.mock';
 import { MOCK_DEPARTMENTS } from '../features/departments/data/departments.mock';
+import { MOCK_DEPARTMENT_STUDENTS } from '../features/students/data/students.mock';
+import { MOCK_ACADEMIC_PROGRAMS } from '../features/academic-programs/data/programs.mock';
+import { MOCK_COURSE_CATALOGUE } from '../features/courses/data/courses.mock';
 import { MOCK_ACADEMIC_SESSIONS } from '../features/university/data/academicSessions.mock';
 
 /*
@@ -105,10 +109,31 @@ export const APP_NAVIGATION = [
     icon: Users,
     roles: ['chairperson'],
   },
-  { id: 'chair-students', label: 'Students', path: '/chair/students', icon: GraduationCap, roles: ['chairperson'] },
+  {
+    id: 'chair-students',
+    label: 'Students',
+    pageTitle: 'Student Directory',
+    path: '/chair/students',
+    icon: GraduationCap,
+    roles: ['chairperson'],
+  },
   { id: 'chair-programs', label: 'Academic Programs', path: '/chair/programs', icon: Layers, roles: ['chairperson'] },
-  { id: 'chair-courses', label: 'Courses', path: '/chair/courses', icon: BookOpen, roles: ['chairperson'] },
-  { id: 'chair-allocation', label: 'AI Course Allocation', path: '/chair/allocation', icon: Sparkles, roles: ['chairperson'] },
+  {
+    id: 'chair-courses',
+    label: 'Courses',
+    pageTitle: 'Course Catalogue',
+    path: '/chair/courses',
+    icon: BookOpen,
+    roles: ['chairperson'],
+  },
+  {
+    id: 'chair-allocation',
+    label: 'AI Course Allocation',
+    path: '/chair/allocation',
+    icon: Sparkles,
+    accent: 'ai',
+    roles: ['chairperson'],
+  },
   { id: 'chair-timetable', label: 'Timetable', path: '/chair/timetable', icon: CalendarDays, roles: ['chairperson'] },
   { id: 'chair-attendance', label: 'Attendance', path: '/chair/attendance', icon: ClipboardCheck, roles: ['chairperson'] },
   { id: 'chair-exams', label: 'Examinations', path: '/chair/examinations', icon: FileText, roles: ['chairperson'] },
@@ -232,6 +257,196 @@ export function buildBreadcrumbs(pathname, currentItem, user) {
         { label: 'Faculty Directory', to: '/chair/faculty' },
         { label: 'Add / Edit Faculty' },
       ];
+    }
+
+    const memberMatch = pathname.match(/^\/chair\/faculty\/([^/]+)$/);
+    if (memberMatch) {
+      const member = MOCK_DEPARTMENT_FACULTY.find((item) => item.id === memberMatch[1]);
+      return [
+        { label: 'Faculty Directory', to: '/chair/faculty' },
+        { label: member?.name ?? 'Faculty Profile' },
+      ];
+    }
+
+    if (/^\/chair\/students\/(new|[^/]+\/edit)$/.test(pathname)) {
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Students', to: '/chair/students' },
+        { label: 'Add / Edit Student' },
+      ];
+    }
+
+    const studentMatch = pathname.match(/^\/chair\/students\/([^/]+)$/);
+    if (studentMatch) {
+      const student = MOCK_DEPARTMENT_STUDENTS.find((item) => item.id === studentMatch[1]);
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Students', to: '/chair/students' },
+        { label: student?.name ?? 'Student Profile' },
+      ];
+    }
+
+    if (/^\/chair\/programs\/(new|[^/]+\/edit)$/.test(pathname)) {
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Academic Programs', to: '/chair/programs' },
+        { label: 'Create / Edit' },
+      ];
+    }
+
+    const programMatch = pathname.match(/^\/chair\/programs\/([^/]+)$/);
+    if (programMatch) {
+      const program = MOCK_ACADEMIC_PROGRAMS.find((item) => item.id === programMatch[1]);
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Academic Programs', to: '/chair/programs' },
+        { label: program?.code ?? program?.name ?? 'Program Details' },
+      ];
+    }
+
+    const courseMatch = pathname.match(/^\/chair\/courses\/([^/]+)$/);
+    if (courseMatch) {
+      const course = MOCK_COURSE_CATALOGUE.find((item) => item.id === courseMatch[1]);
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Courses', to: '/chair/courses' },
+        { label: course?.code ?? 'Course Details' },
+      ];
+    }
+
+    if (/^\/chair\/allocation\/compare\/[^/]+$/.test(pathname)) {
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'AI Allocation', to: '/chair/allocation' },
+        { label: 'Lecturer Comparison' },
+      ];
+    }
+
+    if (pathname === '/chair/attendance') {
+      return [
+        { label: 'Attendance', to: '/chair/attendance' },
+        { label: 'Overview' },
+      ];
+    }
+
+    if (pathname === '/chair/attendance/course') {
+      return [
+        { label: 'Attendance', to: '/chair/attendance' },
+        { label: 'Course Attendance' },
+      ];
+    }
+
+    if (pathname === '/chair/attendance/submission') {
+      return [
+        { label: 'Attendance', to: '/chair/attendance' },
+        { label: 'Submission' },
+      ];
+    }
+
+    if (pathname === '/chair/attendance/reports') {
+      return [
+        { label: 'Attendance', to: '/chair/attendance' },
+        { label: 'Reports' },
+      ];
+    }
+
+    if (pathname === '/chair/examinations') {
+      return [
+        { label: 'Examinations', to: '/chair/examinations' },
+        { label: 'Dashboard' },
+      ];
+    }
+
+    if (pathname === '/chair/examinations/schedule') {
+      return [
+        { label: 'Examinations', to: '/chair/examinations' },
+        { label: 'Schedule' },
+      ];
+    }
+
+    if (pathname === '/chair/examinations/create') {
+      return [
+        { label: 'Examinations', to: '/chair/examinations' },
+        { label: 'Create / Edit Examination' },
+      ];
+    }
+
+    if (pathname === '/chair/examinations/details') {
+      return [
+        { label: 'Examinations', to: '/chair/examinations' },
+        { label: 'CS-301 Final Exam' },
+      ];
+    }
+
+    if (pathname === '/chair/examinations/reports') {
+      return [
+        { label: 'Examinations', to: '/chair/examinations' },
+        { label: 'Reports' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable') {
+      return [
+        { label: user.scopeLabel ?? 'Computer Science', to: '/chair/dashboard' },
+        { label: 'Timetable Overview' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable/builder') {
+      return [
+        { label: 'Timetable', to: '/chair/timetable' },
+        { label: 'Builder (BS-CS-5A)' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable/availability') {
+      return [
+        { label: 'Timetable', to: '/chair/timetable' },
+        { label: 'Availability' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable/conflicts') {
+      return [
+        { label: 'Timetable', to: '/chair/timetable' },
+        { label: 'Conflict Detection' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable/resolution') {
+      return [
+        { label: 'Timetable', to: '/chair/timetable' },
+        { label: 'Conflict Resolution' },
+      ];
+    }
+
+    if (pathname === '/chair/timetable/publish') {
+      return [
+        { label: 'Timetable', to: '/chair/timetable' },
+        { label: 'Publish' },
+      ];
+    }
+
+    const chairSubPages = {
+      '/chair/results': ['Results', '/chair/results', 'Marks Entry'],
+      '/chair/results/summary': ['Results', '/chair/results', 'Result Summary'],
+      '/chair/results/submission': ['Results', '/chair/results', 'Result Submission'],
+      '/chair/results/review': ['Results', '/chair/results', 'Result Review'],
+      '/chair/results/student': ['Results', '/chair/results', 'Student Results'],
+      '/chair/dmc': ['DMC Management', '/chair/dmc', 'Directory'],
+      '/chair/dmc/preview': ['DMC Management', '/chair/dmc', 'DMC Preview'],
+      '/chair/dmc/workflow': ['DMC Management', '/chair/dmc', 'Approval Workflow'],
+      '/chair/dmc/actions': ['DMC Management', '/chair/dmc', 'Approval Actions'],
+      '/chair/dmc/final': ['DMC Management', '/chair/dmc', 'Final Official DMC'],
+      '/chair/documents': ['Documents & Approvals', '/chair/documents', 'Dashboard'],
+      '/chair/documents/directory': ['Documents & Approvals', '/chair/documents', 'Directory'],
+      '/chair/documents/details': ['Documents', '/chair/documents/directory', 'DOC-CS-2026-084'],
+      '/chair/documents/inbox': ['Documents & Approvals', '/chair/documents', 'Approval Inbox'],
+      '/chair/documents/timeline': ['Documents & Approvals', '/chair/documents', 'Approval Timeline'],
+    };
+    if (chairSubPages[pathname]) {
+      const [parent, to, leaf] = chairSubPages[pathname];
+      return [{ label: parent, to }, { label: leaf }];
     }
 
     return [

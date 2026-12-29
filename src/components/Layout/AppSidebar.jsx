@@ -16,7 +16,11 @@ function SidebarNavItem({ item, collapsed, onNavigate }) {
           cn(
             'flex h-10 items-center gap-3 rounded-btn px-3 text-sm font-medium transition-colors duration-100 ease-out',
             collapsed && 'justify-center px-0',
-            isActive ? 'bg-brand text-white shadow-hairline' : 'text-slate-300 hover:bg-white/5 hover:text-white',
+            isActive
+              ? item.accent === 'ai'
+                ? 'bg-ai text-white shadow-hairline'
+                : 'bg-brand text-white shadow-hairline'
+              : 'text-slate-300 hover:bg-white/5 hover:text-white',
           )
         }
       >

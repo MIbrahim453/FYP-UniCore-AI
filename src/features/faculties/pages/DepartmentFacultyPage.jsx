@@ -1,7 +1,6 @@
 import { useId, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, Pencil, Search, SearchX, UserPlus } from 'lucide-react';
-import { toast } from 'sonner';
 import EmptyState from '../../../components/Feedback/EmptyState';
 import FilterSelect from '../../../components/Forms/FilterSelect';
 import Badge from '../../../components/UI/Badge';
@@ -47,12 +46,6 @@ export default function DepartmentFacultyPage() {
     setSearch('');
     setRankFilter('all');
     setShiftFilter('all');
-  };
-
-  const notifyUnavailable = (actionLabel, subject) => {
-    toast.info(subject ? `${actionLabel}: ${subject}` : actionLabel, {
-      description: 'This faculty member workflow screen has not been implemented yet.',
-    });
   };
 
   return (
@@ -158,13 +151,12 @@ export default function DepartmentFacultyPage() {
                 {filteredFaculty.map((member) => (
                   <tr key={member.id} className="transition-colors duration-100 hover:bg-surface-elevated/60">
                     <td className="px-5 py-4">
-                      <button
-                        type="button"
-                        onClick={() => notifyUnavailable('View Faculty Profile', member.name)}
+                      <Link
+                        to={`/chair/faculty/${member.id}`}
                         className="text-left text-sm font-medium text-primary hover:underline"
                       >
                         {member.name}
-                      </button>
+                      </Link>
                       <p className="mt-0.5 text-xs text-ink-muted">{member.email}</p>
                     </td>
                     <td className="px-4 py-4 text-ink">
@@ -181,7 +173,7 @@ export default function DepartmentFacultyPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
-                          onClick={() => notifyUnavailable('View Faculty Profile', member.name)}
+                          onClick={() => navigate(`/chair/faculty/${member.id}`)}
                           aria-label={`View ${member.name}`}
                           title="View profile"
                           className={ICON_ACTION_CLASS}
